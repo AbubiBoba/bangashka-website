@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кооперативные игры для друзей</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+            --accent: #00b894;
+            --danger: #e17055;
+        }
+        
+        body {
+            background-color: #0f1419;
+            color: #f0f0f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Fullscreen заголовок */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 20, 25, 0.85), rgba(15, 20, 25, 0.9)), 
+                        url('images/обложка.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            letter-spacing: 1px;
+        }
+        
+        .hero p {
+            font-size: 1.8rem;
+            margin-bottom: 2.5rem;
+            color: #dfe6e9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+            border: 2px solid transparent;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.4);
+            border-color: white;
+        }
+        
+        /* Иконка прокрутки вниз */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .scroll-down-arrow {
+            animation: bounce 2s infinite;
+            display: block;
+            transition: color 0.3s;
+        }
+        
+        .scroll-down:hover .scroll-down-arrow {
+            color: var(--accent);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+        
+        /* Секция с играми */
+        .games-section {
+            padding: 80px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: white;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .game-card {
+            background: rgba(40, 45, 60, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .game-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: var(--primary);
+        }
+        
+        .game-image {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+        
+        .game-card:hover .game-image {
+            transform: scale(1.05);
+        }
+        
+        .game-card-content {
+            padding: 25px;
+        }
+        
+        .game-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .game-card p {
+            color: #b2bec3;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .game-card .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .game-tag {
+            background: rgba(108, 92, 231, 0.2);
+            color: var(--secondary);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Модальное окно с деталями игры */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background: #1a1f2e;
+            max-width: 1000px;
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+            position: relative;
+            animation: modalFade 0.5s ease;
+        }
+        
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.3s;
+            background: rgba(0, 0, 0, 0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        
+        .close-modal:hover {
+            color: var(--danger);
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .modal-header {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        
+        .modal-header:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(transparent, #1a1f2e);
+        }
+        
+        .modal-body {
+            padding: 40px;
+            margin-top: -80px;
+            position: relative;
+        }
+        
+        .modal-body h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .modal-body p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #dfe6e9;
+        }
+        
+        .game-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .detail-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .detail-item h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .detail-item ul {
+            list-style-type: none;
+        }
+        
+        .detail-item li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .detail-item li:before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+        
+        /* Галерея изображений в модальных окнах */
+        .game-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .game-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .game-gallery img:hover {
+            transform: scale(1.03);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.5);
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        footer p {
+            color: #b2bec3;
+            font-size: 1.1rem;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .modal-body {
+                padding: 25px;
+            }
+            
+            .modal-body h2 {
+                font-size: 2.2rem;
+            }
+            
+            .game-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fullscreen заголовок -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Кооперативные игры для друзей</h1>
+            <p>Лучшие игры для совместного прохождения с друзьями. Мы поможем выбрать идеальную игру для вашего настроения.</p>
+            <a href="#games" class="cta-button">Смотреть игры</a>
+        </div>
+        <div class="scroll-down" id="scroll-down">
+            <i class="fas fa-chevron-down scroll-down-arrow"></i>
+        </div>
+    </section>
+
+    <!-- Секция с играми -->
+    <section id="games" class="games-section">
+        <h2 class="section-title">Лучшие кооперативные игры</h2>
+        <div class="games-grid">
+            <!-- RV There Yet -->
+            <div class="game-card" data-game="rv">
+                <div class="game-image" style="background-image: url('images/rv.jpg');"></div>
+                <div class="game-card-content">
+                    <h3>RV There Yet</h3>
+                    <p>Кооперативное приключение на доме на колёсах через сложную и непредсказуемую местность.</p>
+                    <div class="game-tags">
+                        <span class="game-tag">Приключение</span>
+                        <span class="game-tag">Выживание</span>
+                        <span class="game-tag">2-4 игрока</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phasmophobia -->
+            <div class="game-card" data-game="phasmo">
+                <div class="game-image" style="background-image: url('images/phasmo.jpg');"></div>
+                <div class="game-card-content">
+                    <h3>Phasmophobia</h3>
+                    <p>Многопользовательская игра в жанре survival horror, где вы охотитесь за привидениями.</p>
+                    <div class="game-tags">
+                        <span class="game-tag">Хоррор</span>
+                        <span class="game-tag">Кооператив</span>
+                        <span class="game-tag">До 4 игроков</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PEAK -->
+            <div class="game-card" data-game="peak">
+                <div class="game-image" style="background-image: url('images/peak.jpg');"></div>
+                <div class="game-card-content">
+                    <h3>PEAK</h3>
+                    <p>Кооперативная игра в жанре экшн-приключения с элементами выживания на странном острове.</p>
+                    <div class="game-tags">
+                        <span class="game-tag">Экшн</span>
+                        <span class="game-tag">Выживание</span>
+                        <span class="game-tag">Альпинизм</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sea of Thieves -->
+            <div class="game-card" data-game="sea">
+                <div class="game-image" style="background-image: url('images/sea.jpg');"></div>
+                <div class="game-card-content">
+                    <h3>Sea of Thieves</h3>
+                    <p>Пиратская кооперативная игра в жанре action-adventure с открытым миром.</p>
+                    <div class="game-tags">
+                        <span class="game-tag">Пираты</span>
+                        <span class="game-tag">Открытый мир</span>
+                        <span class="game-tag">Приключение</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальные окна с информацией об играх -->
+    <!-- RV There Yet -->
+    <div class="modal-overlay" id="modal-rv">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-header" style="background-image: url('images/rv.jpg');"></div>
+            <div class="modal-body">
+                <h2>RV There Yet</h2>
+                <p>Кооперативное приключение, в котором игрокам предстоит проехать на доме на колёсах через сложную и непредсказуемую местность.</p>
+                
+                <div class="game-details">
+                    <div class="detail-item">
+                        <h3>Основная информация</h3>
+                        <ul>
+                            <li>Игра рассчитана на 2-4 игрока, которые управляют одним автодомом</li>
+                            <li>Роли: водитель, оператор лебёдки, механик, квартирмейстер</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3>Элементы выживания</h3>
+                        <ul>
+                            <li>Поиск запчастей, управление ресурсами (металлолом для ремонта, еда, медикаменты)</li>
+                            <li>Защита от диких животных</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3>Механики игры</h3>
+                        <ul>
+                            <li>Лебедки: ключевой инструмент для преодоления препятствий</li>
+                            <li>Позволяют вытаскивать автодом из грязи, подтягивать его на подъёмах или фиксировать на склонах</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="game-gallery">
+                    <img src="images/rv 1.jpg" alt="RV There Yet gameplay 1">
+                    <img src="images/rv 2.jpg" alt="RV There Yet gameplay 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Phasmophobia -->
+    <div class="modal-overlay" id="modal-phasmo">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-header" style="background-image: url('images/phasmo.jpg');"></div>
+            <div class="modal-body">
+                <h2>Phasmophobia</h2>
+                <p>Многопользовательская игра в жанре survival horror. Игроки принимают на себя роли охотников за привидениями, исследующих тот или иной дом в поисках паранормальной активности.</p>
+                
+                <div class="game-details">
+                    <div class="detail-item">
+                        <h3>Особенности игры</h3>
+                        <ul>
+                            <li>Кооперативная игра в группе до четырёх игроков</li>
+                            <li>Игра использует технологию распознавания речи - привидение реагирует на речь игроков в голосовом чате</li>
+                            <li>В игре присутствует 24 типа привидений, каждый со своими повадками, сильными и слабыми сторонами</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3>Оборудование и инструменты</h3>
+                        <ul>
+                            <li>Ультрафиолетовые фонарики, термометры, измерители электромагнитных полей</li>
+                            <li>Видеокамеры, распятия и другие инструменты для определения типа призрака</li>
+                            <li>Изначально игроки начинают со слабыми предметами, которые можно улучшить за внутриигровую валюту</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="game-gallery">
+                    <img src="images/фазма 1.jpg" alt="Phasmophobia gameplay 1">
+                    <img src="images/фазма 2.jpg" alt="Phasmophobia gameplay 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PEAK -->
+    <div class="modal-overlay" id="modal-peak">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-header" style="background-image: url('images/peak.jpg');"></div>
+            <div class="modal-body">
+                <h2>PEAK</h2>
+                <p>Кооперативная игра в жанре экшн-приключения с элементами выживания. Группа скаутов оказывается на странном острове, и единственный способ спастись — забраться на гору в самом центре.</p>
+                
+                <div class="game-details">
+                    <div class="detail-item">
+                        <h3>Система выживания</h3>
+                        <ul>
+                            <li>Система выносливости: расходуется на все действия: бег, прыжки, карабканье, сопротивление холоду и даже переваривание пищи</li>
+                            <li>Основные ресурсы: еда, вода, медикаменты, верёвки, гарпуны и питоны</li>
+                            <li>Ресурсы находятся в разбросанных по уровню чемоданах</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3>Особенности геймплея</h3>
+                        <ul>
+                            <li>Игроки управляют скаутами-альпинистами и пытаются достичь вершины</li>
+                            <li>Преодоление разнообразных биомов: прибрежные скалы, тропики, ледяные альпы и лавовая кальдера</li>
+                            <li>Механики взаимодействия: подсадки, совместное использование снаряжения и помощь упавшим игрокам</li>
+                            <li>Карта обновляется каждые 24 часа: генерируется новая гора с уникальным ландшафтом и расположением ресурсов</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="game-gallery">
+                    <img src="images/пик игра 1.jpg" alt="PEAK gameplay 1">
+                    <img src="images/пик игра 2.jpg" alt="PEAK gameplay 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sea of Thieves -->
+    <div class="modal-overlay" id="modal-sea">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="modal-header" style="background-image: url('images/sea.jpg');"></div>
+            <div class="modal-body">
+                <h2>Sea of Thieves</h2>
+                <p>Кооперативная многопользовательская компьютерная игра в жанре action-adventure с пиратской тематикой. Игрокам предлагается исполнять роль пиратов, выполнять задания различных фракций игры и свободно плавать в открытом мире.</p>
+                
+                <div class="game-details">
+                    <div class="detail-item">
+                        <h3>Исследование и сражения</h3>
+                        <ul>
+                            <li>Исследование открытого мира с островами, затонувшими кораблями и таинственными артефактами</li>
+                            <li>Поиск затерянных сокровищ на островах или в морских глубинах</li>
+                            <li>Сражения с другими пиратами — можно сражаться как в одиночку, так и в команде</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3>Геймплей и особенности</h3>
+                        <ul>
+                            <li>Выполнение разнообразных заданий: от доставки грузов до поиска редких предметов</li>
+                            <li>Улучшение корабля: можно добавлять новые паруса, пушки и украшения</li>
+                            <li>Отсутствие прокачки персонажа или усовершенствования оружия и корабля — все игроки находятся в равных условиях</li>
+                            <li>Успех зависит только от умений, опыта и знаний игроков</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <h3>Мировые события</h3>
+                        <ul>
+                            <li>Добавляют элемент непредсказуемости и опасности в каждое приключение</li>
+                            <li>Примеры: «Армада скелетов» (большое серое облако в форме галеона) или «Кракен» (встреча с огромным монстром, похожим на головоногого моллюска со множеством щупалец)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="game-gallery">
+                    <img src="images/море 1.jpg" alt="Sea of Thieves gameplay 1">
+                    <img src="images/море 2.jpg" alt="Sea of Thieves gameplay 2">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <p>© 2025 Вечер с друзьями: рекомендации кооперативных игр</p>
+        <p>Найди идеальную игру для совместного прохождения с друзьями</p>
+    </footer>
+
+    <script>
+        // Открытие и закрытие модальных окон
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const gameId = this.getAttribute('data-game');
+                const modal = document.getElementById(`modal-${gameId}`);
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Закрытие модальных окон
+        document.querySelectorAll('.close-modal, .modal-overlay').forEach(element => {
+            element.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal-overlay') || e.target.classList.contains('close-modal')) {
+                    document.querySelectorAll('.modal-overlay').forEach(modal => {
+                        modal.style.display = 'none';
+                    });
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Закрытие по клавише Esc
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay').forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Плавная прокрутка к играм при нажатии на кнопку
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('games').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // Плавная прокрутка к играм при нажатии на стрелку
+        document.getElementById('scroll-down').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('games').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        });
+
+        // Анимация при прокрутке для карточек игр
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Начальное состояние для анимации
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+        
+        // Обработка ошибок загрузки изображений
+        document.querySelectorAll('img').forEach(img => {
+            img.onerror = function() {
+                console.log('Ошибка загрузки изображения: ' + this.src);
+                this.style.display = 'none';
+            };
+        });
+        
+        // Обработка ошибок загрузки фоновых изображений
+        document.querySelectorAll('.game-image, .modal-header, .hero').forEach(element => {
+            element.onerror = function() {
+                console.log('Ошибка загрузки фонового изображения');
+                // Запасной фон для героя
+                if (element.classList.contains('hero')) {
+                    element.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                }
+                // Запасной фон для карточек игр
+                if (element.classList.contains('game-image')) {
+                    element.style.background = 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)';
+                }
+                // Запасной фон для модальных окон
+                if (element.classList.contains('modal-header')) {
+                    element.style.background = 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
+                }
+            };
+        });
+    </script>
+</body>
+</html>
